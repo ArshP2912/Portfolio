@@ -45,8 +45,10 @@ then open http://localhost:5501 (opening index.html as a file won't load the JSO
 
 ## Contact form
 
-With no Formspree ID set, the form opens the visitor's email app. To receive messages directly,
-create a free form at formspree.io and paste its ID into Studio → Settings (or `settings.formspreeId`).
+The form posts straight to Formspree, so it never opens the visitor's email app. Messages arrive in your
+inbox with the visitor's address as Reply-To. Create a free form at formspree.io and paste its ID into
+Studio → Settings (or `settings.formspreeId`). Without an ID, or if sending fails, the form shows an
+error with a "Copy my email" button.
 
 ## Accessibility and fallbacks
 

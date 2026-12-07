@@ -103,7 +103,7 @@ function render(c) {
   $('#contactEmail').innerHTML = `${icon('contact', 15)}${esc(p.email)}`;
   $('#contactLinks').innerHTML = `<a class="btn" href="${esc(p.linkedin)}" target="_blank" rel="noopener">${icon('linkedin', 15)}LinkedIn</a>`
     + (p.github ? `<a class="btn" href="${esc(p.github)}" target="_blank" rel="noopener">${icon('github', 15)}GitHub</a>` : '');
-  $('#contactNote').textContent = c.settings?.formspreeId ? 'Messages go straight to my inbox.' : 'Opens your email app with the message filled in.';
+  $('#contactNote').textContent = 'Messages go straight to my inbox.';
   $('#footName').textContent = `© ${new Date().getFullYear()} ${p.name}`;
 }
 
@@ -264,16 +264,19 @@ async function main() {
     if (f._gotcha.value) return;
     const data = { name: f.name.value.trim(), email: f.email.value.trim(), message: f.message.value.trim() };
     if (!data.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) || !data.message) { status.textContent = 'Please fill in every field with a valid email.'; return; }
-    if (!id) {
-      location.href = `mailto:${p.email}?subject=${encodeURIComponent('Portfolio inquiry from ' + data.name)}&body=${encodeURIComponent(data.message + '\n\n— ' + data.name + ' (' + data.email + ')')}`;
-      status.textContent = 'Opening your email app…'; return;
-    }
-    status.textContent = 'Sending…';
+    const btn = $('button[type="submit"]', f);
+    const fail = () => {
+      status.innerHTML = `Couldn't send right now. <button type="button" class="linkish" id="contactCopy">Copy my email</button> and write to me directly.`;
+      $('#contactCopy').addEventListener('click', () => copyText(p.email, 'Email copied'));
+    };
+    if (!id) return fail();
+    status.textContent = 'Sending…'; btn.disabled = true;
     try {
-      const r = await fetch(`https://formspree.io/f/${encodeURIComponent(id)}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      // Formspree uses the "email" field as Reply-To, so replying answers the visitor.
+      const r = await fetch(`https://formspree.io/f/${encodeURIComponent(id)}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, _subject: `Portfolio message from ${data.name}` }) });
       if (!r.ok) throw new Error();
       f.reset(); status.textContent = 'Sent. Thank you!'; toast('Message sent');
-    } catch { status.textContent = `Couldn't send. Email ${p.email} directly.`; }
+    } catch { fail(); } finally { btn.disabled = false; }
   });
 
   // Theme

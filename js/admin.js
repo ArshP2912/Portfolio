@@ -56,7 +56,7 @@ const SCHEMAS = {
 const PROFILE_FIELDS = [['name', 'Name'], ['initials', 'Initials'], ['status', 'Status line (hero pill)', 'text', 'full'], ['tagline', 'Tagline', 'textarea', 'full'],
   ['roles', 'Rotating roles (one per line)', 'lines', 'full'], ['summary', 'About summary', 'textarea', 'full'], ['location', 'Location'], ['email', 'Email'],
   ['linkedin', 'LinkedIn URL'], ['github', 'GitHub URL'], ['resume', 'Resume path'], ['photo', 'Photo path']];
-const SETTINGS_FIELDS = [['formspreeId', 'Formspree form ID (empty = contact form opens visitor\'s email app)', 'text', 'full'], ['githubRepo', 'GitHub repo (owner/repo)'], ['githubBranch', 'Branch']];
+const SETTINGS_FIELDS = [['formspreeId', 'Formspree form ID (required for the contact form to send)', 'text', 'full'], ['githubRepo', 'GitHub repo (owner/repo)'], ['githubBranch', 'Branch']];
 
 const TABS = [['profile', 'Profile'], ['experience', 'Experience'], ['projects', 'Projects'], ['skills', 'Skills'], ['education', 'Education'],
   ['certifications', 'Certifications'], ['stats', 'Stats'], ['files', 'Files'], ['settings', 'Settings'], ['raw', 'Raw JSON']];

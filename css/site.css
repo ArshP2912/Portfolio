@@ -187,6 +187,7 @@ section { padding: 120px 0 40px; }
 .input:focus { border-color: var(--accent); }
 textarea.input { resize: vertical; min-height: 120px; }
 .note { font: 11.5px/1.5 var(--font-mono); color: var(--text-3); margin: 4px 0 0; }
+.linkish { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 
 /* footer */
 footer { padding: 80px 0 40px; }
