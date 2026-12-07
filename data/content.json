@@ -1,0 +1,204 @@
+{
+  "profile": {
+    "name": "Arsh Patel",
+    "initials": "AP",
+    "roles": ["AI Systems Builder", "Vision AI Engineer", "ML & Analytics", "Agentic Workflows"],
+    "tagline": "I build AI systems that catch problems before they become expensive.",
+    "summary": "M.S. in Artificial Intelligence in Business from Arizona State University (4.0 GPA), with a finance foundation. Today I support deep learning vision inspection for EV battery production at LG Energy Solution. I like the space where models meet real operations: messy data, real stakes, measurable outcomes.",
+    "location": "Holland, MI · open to relocation",
+    "email": "arshpatel1229@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/arsh-patel-1344a3362",
+    "github": "https://github.com/arshp2912",
+    "resume": "Assets/resume/resume.pdf",
+    "photo": "Assets/images/profile.jpg",
+    "status": "Currently: Vision Customer Service Engineer @ AIMECH USA"
+  },
+  "stats": [
+    { "value": 4.0, "decimals": 1, "suffix": "", "label": "GPA across M.S. and BBA" },
+    { "value": 0.9376, "decimals": 4, "suffix": "", "label": "ROC-AUC on clinical risk model" },
+    { "value": 7, "decimals": 0, "suffix": "-step", "label": "Agentic QA workflow for Honeywell" },
+    { "value": 5, "decimals": 0, "suffix": "", "label": "Certifications & job simulations" }
+  ],
+  "experience": [
+    {
+      "role": "Vision Customer Service Engineer",
+      "company": "AIMECH USA LLC",
+      "location": "Holland, MI · on-site at LG Energy Solution",
+      "dates": "Jul 2026 – Present",
+      "current": true,
+      "points": [
+        "Troubleshoot and support deep learning vision inspection software that detects defects in battery cell material for EV, generator and solar batteries in mass production.",
+        "Collect and prepare production data to retrain and improve defect-detection models, catching defects before material moves to the next process.",
+        "Build AI automation and workflows that make defect reporting and escalation faster for production and engineering teams."
+      ],
+      "tags": ["Computer Vision", "Deep Learning", "MLOps", "Automation"]
+    },
+    {
+      "role": "Research Fellow",
+      "company": "Diamond Mind AI",
+      "location": "Tempe, AZ",
+      "dates": "Nov 2025 – Jan 2026",
+      "points": [
+        "Evaluated and usability-tested AI workflow automation systems with Python-based QA protocols, resolving pipeline inefficiencies that improved accuracy and reliability.",
+        "Worked with engineering and product teams on AI tool scalability, delivering recommendations that raised throughput and reduced edge-case failures.",
+        "Analyzed model outputs, automation logic and API integration behavior through prompt engineering; insight reports fed directly into product iterations."
+      ],
+      "tags": ["Python", "QA", "Prompt Engineering", "APIs"]
+    },
+    {
+      "role": "Data Analytics Intern",
+      "company": "CODTECH IT Solutions",
+      "location": "Remote",
+      "dates": "Jan 2025 – Feb 2025",
+      "points": [
+        "Hands-on experience in data analysis, data processing and analytical problem-solving."
+      ],
+      "tags": ["Data Analysis", "Python"]
+    },
+    {
+      "role": "2D Animation Intern",
+      "company": "FreeBird Animation Studio",
+      "location": "India",
+      "dates": "May 2024 – Jun 2024",
+      "points": [
+        "Completed a 236-hour internship creating 2D animation in Adobe Animate, Illustrator and Photoshop.",
+        "Produced content with the team for YouTube channels including Zappy Toons, Princess Playtime Rhymes and Pretty Princess Magic."
+      ],
+      "tags": ["Adobe Animate", "Illustrator", "Storytelling"]
+    },
+    {
+      "role": "Intern",
+      "company": "CEE, Catch Foundation",
+      "location": "Ahmedabad, India",
+      "dates": "Dec 2023 – Mar 2024",
+      "points": [
+        "Delivered environmental education sessions with interactive learning modules, raising student engagement across program sites.",
+        "Planned outreach on waste management and sustainable living, extending the program to more schools and underserved communities."
+      ],
+      "tags": ["Outreach", "Education"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "honeywell",
+      "title": "Agentic AI for APU Supply Chain Quality",
+      "subtitle": "Honeywell Capstone",
+      "dates": "Jan 2026 – May 2026",
+      "category": "AI",
+      "featured": true,
+      "summary": "A hybrid agentic system for Honeywell's APU MRO quality pipeline that moves quality assurance from reactive investigation to proactive detection.",
+      "points": [
+        "Combines SPC (CUSUM / EWMA), Isolation Forest anomaly detection and LLM narrative intelligence.",
+        "Fuses structured repair metrics with technician logs; flags anomalies only when counts exceed dynamically recomputed p75/p90 baselines.",
+        "Hybrid Fusion Orchestration layer pairs statistical monitoring with LLM root-cause narratives and service-bulletin RAG, helping prevent quality escapes behind AOG events that cost airlines $150K+ per hour."
+      ],
+      "pipeline": ["Ingest", "Interpret", "Baseline Comparison", "RAG Retrieval", "Explain", "Visualize", "Human Review"],
+      "metrics": [
+        { "value": "7", "label": "agentic steps" },
+        { "value": "p75/p90", "label": "dynamic baselines" },
+        { "value": "$150K+/hr", "label": "AOG cost avoided" }
+      ],
+      "tags": ["Agentic AI", "RAG", "LLMs", "SPC", "Isolation Forest"],
+      "app": "anomaly",
+      "links": []
+    },
+    {
+      "id": "downtime",
+      "title": "Downtime Report Tool",
+      "subtitle": "Production tool used every shift",
+      "dates": "Oct 2026 – Present",
+      "category": "AI",
+      "summary": "Turns a whole day of free-text equipment downtime messages from a battery plant team chat into clean, classified spreadsheet rows and a bilingual shift dashboard, replacing manual copy-and-sort work.",
+      "points": [
+        "Parses an entire day's chat export, splits it into messages, finds each structured downtime report, and decodes lot IDs into building, line, side and production date, including fixes for look-alike typos (O→0, I→1, S→5).",
+        "Predicts inspection program, failed component and corrective action with a multinomial naive Bayes model (words + word pairs) trained on ~2,900 historical rows plus keyword rules; it learns from every row a reviewer corrects.",
+        "Reviewer approves each row, then copies spreadsheet-ready rows and an English or Korean dashboard summary (DeepL + a protected domain glossary).",
+        "Runs as a Windows desktop app (Python server + React UI) and as a phone web app where the same Python engine runs in the browser through Pyodide, hosted on Cloudflare Workers with D1.",
+        "Detects duplicate reports across sources by comparing lot, equipment, time overlap and wording similarity, and syncs reports from a teammate's reporting app every 30 seconds."
+      ],
+      "metrics": [
+        { "value": "~2.9K", "label": "rows learned" },
+        { "value": "84%", "label": "program accuracy" },
+        { "value": "88–96%", "label": "right answer in top-3" }
+      ],
+      "tags": ["Python", "Naive Bayes", "React", "Pyodide", "Cloudflare Workers", "NLP"],
+      "links": []
+    },
+    {
+      "id": "heart",
+      "title": "Clinical ML: Heart Disease Risk Stratification",
+      "subtitle": "Supervised ML pipeline",
+      "dates": "Dec 2025",
+      "category": "ML",
+      "summary": "An end-to-end supervised pipeline on 918 patient records, from data repair to a deployment plan with drift monitoring.",
+      "points": [
+        "Corrected 173 data quality issues and benchmarked 6 classifiers; SVM tuned with GridSearchCV won.",
+        "PCA and clustering for patient segmentation.",
+        "Designed a REST API + EHR deployment strategy with continuous monitoring to manage drift and regulatory risk."
+      ],
+      "metrics": [
+        { "value": "0.9376", "label": "ROC-AUC" },
+        { "value": "88%", "label": "accuracy" },
+        { "value": "91%", "label": "recall" }
+      ],
+      "tags": ["Python", "scikit-learn", "SVM", "PCA", "Healthcare"],
+      "app": "heart",
+      "links": []
+    },
+    {
+      "id": "banking",
+      "title": "Mobile Banking & Customer Engagement",
+      "subtitle": "Independent research paper",
+      "dates": "May 2024 – May 2025",
+      "category": "Research",
+      "summary": "Primary research on how mobile banking shapes customer engagement and satisfaction in fintech.",
+      "points": [
+        "Designed and ran primary surveys.",
+        "Applied statistical techniques to behavioral patterns across usability, security and personalization."
+      ],
+      "metrics": [
+        { "value": "3", "label": "behavioral factors" },
+        { "value": "12 mo", "label": "research cycle" }
+      ],
+      "tags": ["Research", "Statistics", "Fintech", "Surveys"],
+      "links": []
+    }
+  ],
+  "skills": [
+    { "group": "AI & ML", "items": ["Prompt Engineering", "Agentic Workflows", "RAG", "LLM Integration", "Computer Vision", "Anomaly Detection", "OpenAI API", "Hugging Face", "Cursor", "Lovable", "Base44", "Ethical AI & Governance", "Bias & Hallucination Awareness"] },
+    { "group": "Programming & Data", "items": ["Python", "R", "SQL", "MySQL", "Jupyter", "Google Colab", "VS Code", "PyCharm", "Database Design", "ER Diagrams", "REST APIs"] },
+    { "group": "Analytics", "items": ["Statistical Analysis", "Regression", "Forecasting", "Data Modeling", "SPC (CUSUM / EWMA)", "Tableau", "Streamlit", "App Prototyping"] },
+    { "group": "Business & Tools", "items": ["Corporate Finance", "Investment Analysis", "Product Strategy", "Microsoft Office", "Google Workspace", "Canva Pro", "Slack", "Teams"] },
+    { "group": "Languages", "items": ["English", "Gujarati", "Hindi"] }
+  ],
+  "education": [
+    {
+      "degree": "M.S. Artificial Intelligence in Business",
+      "school": "W. P. Carey School of Business, Arizona State University",
+      "location": "Tempe, AZ",
+      "dates": "Graduated May 2026",
+      "gpa": "4.0 / 4.0",
+      "coursework": ["AI in Business", "Enterprise Data Analytics", "ML in Business", "Business Process & Systems", "AI & Data Analytics Strategy", "Analytics for Unstructured Data", "Programming for AI", "Transforming Business with AI (Capstone)"]
+    },
+    {
+      "degree": "BBA, Finance",
+      "school": "Pandit Deendayal Energy University",
+      "location": "Gandhinagar, India",
+      "dates": "Graduated May 2025",
+      "gpa": "4.0 / 4.0",
+      "coursework": ["Financial Management", "Corporate Finance", "Investment Analysis & Portfolio Management", "Accounting for Managers"]
+    }
+  ],
+  "certifications": [
+    { "issuer": "HackerRank", "title": "SQL (Advanced)", "dates": "Jul 2026", "note": "Complex queries, joins, subqueries, window functions, optimization." },
+    { "issuer": "HackerRank", "title": "REST API (Intermediate)", "dates": "Jul 2026", "note": "HTTP methods, request/response handling, authentication, integration." },
+    { "issuer": "HackerRank", "title": "Problem Solving (Intermediate)", "dates": "Jul 2026", "note": "Algorithms, data structures, debugging." },
+    { "issuer": "Electronic Arts · Forage", "title": "Product Management Job Simulation", "dates": "Oct 2025 – Nov 2025", "note": "Product strategy, analytics and a data-driven product presentation." },
+    { "issuer": "Datacom · Forage", "title": "Partnering with AI in the Workplace", "dates": "Nov 2025 – Feb 2026", "note": "AI-integrated workflows, prompt engineering, AI-assisted debugging." }
+  ],
+  "settings": {
+    "formspreeId": "",
+    "githubRepo": "arshp2912/Portfolio",
+    "githubBranch": "main"
+  }
+}

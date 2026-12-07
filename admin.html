@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Studio · Portfolio editor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080c'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='26' fill='%238b9cff'%3EAP%3C/text%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script>try{var t=localStorage.getItem('ap-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body class="studio">
+  <!-- Gate -->
+  <section class="gate" id="gate">
+    <div class="gate__card">
+      <div class="gate__mark">AP</div>
+      <h1>Studio</h1>
+      <p>Sign in with a GitHub token that can write to your portfolio repository. Visitors without it can't change anything: GitHub itself checks the token.</p>
+      <form id="gateForm" autocomplete="off">
+        <label>Repository<input id="gRepo" type="text" placeholder="owner/repo" required /></label>
+        <label>Branch<input id="gBranch" type="text" placeholder="main" required /></label>
+        <label>GitHub token<input id="gToken" type="password" placeholder="github_pat_…" required autocomplete="off" /></label>
+        <label class="check"><input id="gRemember" type="checkbox" /> Remember on this device</label>
+        <button class="btn btn--primary btn--block" type="submit"><span id="gateBtn">Unlock</span></button>
+        <p class="gate__err" id="gateErr" role="alert"></p>
+      </form>
+      <button class="link-btn" id="offlineBtn" type="button">Edit without publishing (download JSON instead)</button>
+      <details class="gate__help">
+        <summary>How to create a token</summary>
+        <ol>
+          <li>GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.</li>
+          <li>Repository access: <em>Only select repositories</em> → your Portfolio repo.</li>
+          <li>Permissions → Repository → <strong>Contents: Read and write</strong>. Nothing else.</li>
+          <li>Set a short expiry (e.g. 30–90 days). Paste it here.</li>
+        </ol>
+      </details>
+      <a class="link-btn gate__back" href="./">← back to site</a>
+    </div>
+  </section>
+
+  <!-- Editor -->
+  <div class="editor" id="editor" hidden>
+    <header class="ed-bar">
+      <div class="ed-bar__l"><span class="gate__mark gate__mark--sm">AP</span><strong>Studio</strong><span class="mono ed-mode" id="edMode"></span></div>
+      <div class="ed-bar__r">
+        <span class="mono ed-dirty" id="edDirty"></span>
+        <button class="btn btn--ghost btn--sm" id="btnPreview">Preview</button>
+        <button class="btn btn--ghost btn--sm" id="btnDownload">Download JSON</button>
+        <button class="btn btn--primary btn--sm" id="btnPublish"><span>Publish</span></button>
+        <button class="icon-btn" id="btnLogout" title="Sign out" aria-label="Sign out">⏻</button>
+      </div>
+    </header>
+    <div class="ed-body">
+      <nav class="ed-tabs" id="edTabs"></nav>
+      <main class="ed-main" id="edMain"></main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
